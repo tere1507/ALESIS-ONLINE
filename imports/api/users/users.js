@@ -7,36 +7,32 @@ if (Meteor.isServer) {
   Accounts.onCreateUser((options, user) => {
     const customizedUser = { ...user };
 
-    // Asignar el nombre de usuario y el saldo inicial
-    if (options.username) {
-      customizedUser.username = options.username;
-
       customizedUser.profile = {
         ...options.profile,
+        name: options.profile?.name || '',
         balance: 0,
-      }
+      
 
       }
-    
-    // Devolver el objeto de usuario modificado
+
     return customizedUser;
   });
 
 
-// Desactiva validación de username único
-Accounts.validateNewUser((user) => {
-  // Solo forzar que el email sea único
-  if (user.emails && user.emails.length > 0) {
-    const email = user.emails[0].address;
-    const existingUser = Accounts.findUserByEmail(email);
-    if (existingUser) {
-      throw new Meteor.Error(403, "El correo ya está en uso");
-    }
-  }
+// // Desactiva validación de username único
+// Accounts.validateNewUser((user) => {
+//   // Solo forzar que el email sea único
+//   if (user.emails && user.emails.length > 0) {
+//     const email = user.emails[0].address;
+//     const existingUser = Accounts.findUserByEmail(email);
+//     if (existingUser) {
+//       throw new Meteor.Error(403, "El correo ya está en uso");
+//     }
+//   }
 
-  // Permitir usernames repetidos
-  return true;
-});
+//   // Permitir usernames repetidos
+//   return true;
+// });
 
 
   // Método para el usuario para solicitar un cambio de correo electronico

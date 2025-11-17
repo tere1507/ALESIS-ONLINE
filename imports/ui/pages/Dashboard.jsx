@@ -52,7 +52,7 @@ export const Dashboard = ( { navigateTo, openModal } ) => {
                 {userLoggedIn ? (
                     <div className="mb-12">
                         <h1 className="text-4xl sm:text-5xl font-bold text-white">
-                            Bienvenido, <span className="text-cyan-400">{user.username}</span>
+                            Bienvenido, <span className="text-cyan-400">{user.profile?.name || 'Usuario' }</span>
                         </h1>
                         <p className="text-2xl text-gray-300 mt-4">
                             Tu saldo: <span className="font-mono">${user.profile?.balance?.toFixed(2) || '0.00'}</span>

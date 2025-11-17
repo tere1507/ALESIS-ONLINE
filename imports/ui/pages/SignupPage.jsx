@@ -4,7 +4,7 @@ import { toast } from 'react-toastify';
 import { UserPlus, Mail, Lock, Eye, EyeOff } from 'lucide-react';
 
 export const SignupPage = ({ navigateTo }) => {
-  const [username, setUsername] = useState('');
+  const [name, setname] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -16,10 +16,12 @@ export const SignupPage = ({ navigateTo }) => {
 
     try {
       await Accounts.createUserAsync({
-        username,
         email,
         password,
-        profile: { balance: 0 }
+        profile: { 
+          name,
+          balance: 0 
+        }
       });
 
       toast.success('Register success! Welcome to Alesis Wallet');
@@ -37,16 +39,16 @@ export const SignupPage = ({ navigateTo }) => {
         <h2 className="text-3xl font-bold text-white text-center mb-6">Register</h2>
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
-            <label htmlFor="username" className="block text-sm font-medium text-gray-300 mb-2">Username</label>
+            <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">Name</label>
             <div className="relative">
               <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
                 <UserPlus size={20} />
               </span>
               <input
                 type="text"
-                id="username"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
+                id="name"
+                value={name}
+                onChange={(e) => setname(e.target.value)}
                 placeholder="Elige un nombre de usuario"
                 className="w-full bg-slate-700 border border-slate-600 rounded-md p-3 pl-10 text-white focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500"
                 disabled={isLoading}
